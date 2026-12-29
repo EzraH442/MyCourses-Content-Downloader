@@ -68,6 +68,7 @@ The original McHacks 12 submission is preserved as the git tag `mchacks12-submis
 ## Troubleshooting
 - **Firefox opens but the page never loads or the app exits after 100 seconds**: you need to finish logging in within 100 seconds. Start the app again and log in faster.
 - **Downloads fail or the file list says files could not be downloaded**: your login may have timed out (MyCourses logs you out after 180 minutes of inactivity). If it expired before you pressed Download, the app reopens Firefox so you can log in again. Otherwise restart the app and try again.
+- **Windows says `combined_files.zip` is invalid**: large downloads may use ZIP64 metadata that Windows Explorer cannot open. The archive is valid; extract it with [7-Zip](https://www.7-zip.org/) or from WSL with `unzip /mnt/c/Users/<your-name>/Downloads/combined_files.zip` instead of using Windows' built-in ZIP extractor.
 - **A course shows 0 files**: the course may be empty, or your account may not have access to its content.
 - **Port 8080 already in use**: close the other program using it, or the previous copy of this app.
 
