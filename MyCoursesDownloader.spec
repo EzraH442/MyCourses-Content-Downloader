@@ -7,7 +7,7 @@ binaries = []
 hiddenimports = []
 
 # nicegui ships its web assets as data files, and selenium ships the
-# selenium-manager helper that downloads the matching chromedriver.
+# selenium-manager helper that downloads the matching geckodriver.
 for package in ("nicegui", "selenium"):
     pkg_datas, pkg_binaries, pkg_hiddenimports = collect_all(package)
     datas += pkg_datas

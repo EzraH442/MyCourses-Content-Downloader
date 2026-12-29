@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from nicegui import ui
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.firefox.service import Service
 import config
 import d2l_http
 import MyCoursesScraper
@@ -72,20 +72,16 @@ def resource_path(relative_path):
 
 
 def setup_selenium_driver():
-    """Chrome is only used to log in. All data and files come over plain HTTP afterwards."""
-    options = webdriver.ChromeOptions()
+    """Firefox is only used to log in. All data and files come over plain HTTP afterwards."""
+    options = webdriver.FirefoxOptions()
 
-    # Add macOS specific options to handle permissions and browser setup
-    options.add_argument("--no-sandbox")  # Bypass OS security model
-    options.add_argument("--disable-dev-shm-usage")  # Overcome limited resource problems
-
-    path = config.driverPath  # Ensure this points to the correct chromedriver path on macOS
+    path = config.driverPath  # Set this to a geckodriver path only if Selenium Manager cannot find one.
     service = Service(path)
-    return webdriver.Chrome(service=service, options=options)
+    return webdriver.Firefox(service=service, options=options)
 
 
 def login():
-    """Open Chrome, let the user log in, and return an HTTP session with their cookies."""
+    """Open Firefox, let the user log in, and return an HTTP session with their cookies."""
     driver = setup_selenium_driver()
     try:
         return MyCoursesScraper.login_and_get_session(driver)
@@ -291,7 +287,7 @@ async def download_files_async():
     # Run the blocking logic in a thread
     loop = asyncio.get_event_loop()
     try:
-        # If the login expired, this reopens Chrome so the user can log in again
+        # If the login expired, this reopens Firefox so the user can log in again
         await loop.run_in_executor(executor, ensure_session)
         await loop.run_in_executor(executor, blocking_download_logic, http_session, progress_data)
     finally:

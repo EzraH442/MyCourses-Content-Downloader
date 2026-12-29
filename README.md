@@ -22,11 +22,11 @@ You log in to MyCourses in a browser window, pick your courses in a local web pa
 - **Failures are reported**: if the server refuses a file, it is listed when the download finishes.
 
 ## Quick start (no setup)
-1. Install [Google Chrome](https://www.google.com/chrome/) if you don't have it.
+1. Install [Mozilla Firefox](https://www.mozilla.org/firefox/) if you don't have it.
 2. Download the file for your system from the [Releases](../../releases) page.
    - **Windows**: unzip and run `MyCoursesDownloader.exe`.
    - **macOS / Linux**: extract with `tar -xzf MyCoursesDownloader-*.tar.gz`, then run `./MyCoursesDownloader` in a terminal.
-3. Log in to MyCourses in the Chrome window that opens (you have 100 seconds).
+3. Log in to MyCourses in the Firefox window that opens (you have 100 seconds).
 4. Your browser opens the course list at `http://localhost:8080`. Click the courses you want, then press **Download**.
 
 The app is not code-signed, so your system may warn you the first time:
@@ -34,7 +34,7 @@ The app is not code-signed, so your system may warn you the first time:
 - **macOS**: if you see "cannot be opened because the developer cannot be verified", run `xattr -d com.apple.quarantine MyCoursesDownloader` once in the terminal, then start it again.
 
 ## Run from source
-Requires Python 3.9 or newer and Google Chrome.
+Requires Python 3.9 or newer and Mozilla Firefox.
 ```bash
 git clone https://github.com/NickMilin/MyCourses-Content-Downloader.git
 cd MyCourses-Content-Downloader
@@ -43,10 +43,10 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
-Selenium downloads a matching ChromeDriver automatically the first time, so no driver setup is needed. If you prefer to use your own, set `driverPath` in `config.py`.
+Selenium downloads a matching geckodriver automatically the first time, so no driver setup is needed. If you prefer to use your own, set `driverPath` in `config.py`.
 
 ## How it works
-1. Chrome opens only for the login. When the login finishes, the session cookies are copied into a plain HTTP session and Chrome is closed.
+1. Firefox opens only for the login. When the login finishes, the session cookies are copied into a plain HTTP session and Firefox is closed.
 2. Course data, thumbnails and files are fetched directly from McGill's D2L API over HTTP, several at a time.
 3. Files are saved with the name the server gives them, collected in a temporary folder, zipped into your Downloads folder, and the temporary folder is deleted.
 
@@ -66,8 +66,8 @@ The executable is built with [PyInstaller](https://pyinstaller.org). A build onl
 The original McHacks 12 submission is preserved as the git tag `mchacks12-submission`.
 
 ## Troubleshooting
-- **Chrome opens but the page never loads or the app exits after 100 seconds**: you need to finish logging in within 100 seconds. Start the app again and log in faster.
-- **Downloads fail or the file list says files could not be downloaded**: your login may have timed out (MyCourses logs you out after 180 minutes of inactivity). If it expired before you pressed Download, the app reopens Chrome so you can log in again. Otherwise restart the app and try again.
+- **Firefox opens but the page never loads or the app exits after 100 seconds**: you need to finish logging in within 100 seconds. Start the app again and log in faster.
+- **Downloads fail or the file list says files could not be downloaded**: your login may have timed out (MyCourses logs you out after 180 minutes of inactivity). If it expired before you pressed Download, the app reopens Firefox so you can log in again. Otherwise restart the app and try again.
 - **A course shows 0 files**: the course may be empty, or your account may not have access to its content.
 - **Port 8080 already in use**: close the other program using it, or the previous copy of this app.
 
