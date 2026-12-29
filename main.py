@@ -414,4 +414,11 @@ if __name__ == "__main__":
 
     update_status()  # Make sure initial text is correct
     # host=127.0.0.1: only this computer can open the page (it holds your McGill login)
-    ui.run(title="MyCourses Downloads", favicon=resource_path("static/my_favicon.ico"), reload=False, host="127.0.0.1")
+    ui.run(
+        title="MyCourses Downloads",
+        favicon=resource_path("static/my_favicon.ico"),
+        reload=False,
+        host="127.0.0.1",
+        port=8080,
+        show=True,
+    )

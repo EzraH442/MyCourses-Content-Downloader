@@ -3,7 +3,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 
 import d2l_http
@@ -22,11 +21,18 @@ def handle_login(driver):
     sign_in_button = driver.find_element(By.XPATH, '//a[@id="link1"]')
     sign_in_button.click()
 
-    # Wait for the home page (d2l-my-courses-v2) which means the login finished
-    # Give the user 100 seconds to log into mycourses before crashing (feature not a bug)
-    return WebDriverWait(driver, 100).until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "d2l-my-courses-v2"))
-    )
+    def login_finished(browser):
+        for handle in browser.window_handles:
+            browser.switch_to.window(handle)
+            url = browser.current_url.lower()
+            if (
+                "mycourses2.mcgill.ca" in url and "/d2l/loginh/" not in url
+            ) or browser.find_elements(By.CSS_SELECTOR, "d2l-my-courses-v2"):
+                return True
+        return False
+
+    # The SSO flow can use a different window, and Firefox may not expose the custom element yet.
+    return WebDriverWait(driver, 100).until(login_finished)
 
 
 def login_and_get_session(driver):
